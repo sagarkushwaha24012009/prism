@@ -1,0 +1,10 @@
+[package]
+name = "prism-renderer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+prism-core.workspace = true
+prism-monitor.workspace = true
+windows.workspace = true

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "widgets": [
+    {
+      "id": "media_widget",
+      "kind": "media_player",
+      "enabled": false,
+      "x": 36,
+      "y": 36,
+      "width": 340,
+      "height": 124,
+      "opacity": 0.92,
+      "locked": false,
+      "always_on_desktop": true
+    },
+    {
+      "id": "wallpaper_widget",
+      "kind": "wallpaper_controller",
+      "enabled": false,
+      "x": 36,
+      "y": 176,
+      "width": 340,
+      "height": 108,
+      "opacity": 0.92,
+      "locked": false,
+      "always_on_desktop": true
+    },
+    {
+      "id": "system_status_widget",
+      "kind": "system_status",
+      "enabled": false,
+      "x": 36,
+      "y": 300,
+      "width": 340,
+      "height": 116,
+      "opacity": 0.92,
+      "locked": false,
+      "always_on_desktop": true
+    },
+    {
+      "id": "clock_widget",
+      "kind": "glass_clock",
+      "enabled": false,
+      "x": 36,
+      "y": 432,
+      "width": 340,
+      "height": 104,
+      "opacity": 0.92,
+      "locked": false,
+      "always_on_desktop": true,
+      "clock_24h": false
+    }
+  ]
+}

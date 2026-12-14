@@ -1,0 +1,19 @@
+name: Documentation Issue
+description: Report unclear, missing, or inaccurate documentation or build instructions.
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: File or Section
+      placeholder: e.g., README.md#installation or docs/development.md
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What needs improvement?
+      description: Explain what was confusing, missing, or outdated, and suggest a fix if possible.
+    validations:
+      required: true

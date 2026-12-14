@@ -1,0 +1,20 @@
+[package]
+name = "prism-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "PRISM"
+path = "src/main.rs"
+
+[dependencies]
+prism-config.workspace = true
+prism-core.workspace = true
+prism-ipc.workspace = true
+prism-media.workspace = true
+prism-monitor.workspace = true
+prism-renderer.workspace = true
+prism-system.workspace = true
+serde_json.workspace = true
+windows.workspace = true

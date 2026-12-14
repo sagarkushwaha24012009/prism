@@ -1,0 +1,19 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Packaged release outputs (uploaded to GitHub Releases, not committed to source)
+/dist/
+
+# Local runtime / user data / logs
+/data/
+*.log
+*.tmp
+*.bak
+*.corrupt.*.json
+
+# Generated sample or local scratch outputs
+*.user
+*.suo
+.DS_Store
+Thumbs.db

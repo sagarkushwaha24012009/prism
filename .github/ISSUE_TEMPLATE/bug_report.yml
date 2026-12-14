@@ -1,0 +1,63 @@
+name: Bug Report
+description: Report a crash, glitch, rendering issue, or unexpected behavior in PRISM.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue! Please check existing issues before opening a new one, and avoid posting sensitive personal information or logs containing private file paths.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear, concise description of the bug.
+      placeholder: e.g., When switching monitors from Extend to Duplicate, the media flyout appears clipped on Monitor 2.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps to reproduce the issue.
+      placeholder: |
+        1. Launch PRISM.exe
+        2. Go to Flyouts -> Enable Always-on-Top
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PRISM Version
+      placeholder: v1.0.0 (Installer or Portable)
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Windows Version
+      options:
+        - Windows 11 (24H2)
+        - Windows 11 (23H2 or earlier)
+        - Windows 10 (22H2 / 1903+)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware Summary (CPU / GPU / Monitors)
+      placeholder: e.g., Intel Core i5-4570T / Intel HD Graphics 4600 / 1x 1080p 60Hz
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots or Diagnostic Notes
+      description: Paste any relevant log lines from `%LocalAppData%\PRISM\logs` (redact personal usernames if needed) or attach screenshots.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Support
+    url: https://github.com/sagarkushwaha24012009/prism/discussions
+    about: Ask usage questions, share glass setups, or discuss ideas in GitHub Discussions.
+  - name: Security Vulnerability Report
+    url: https://github.com/sagarkushwaha24012009/prism/security/advisories/new
+    about: Privately report security vulnerabilities without exposing details publicly.

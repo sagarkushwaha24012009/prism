@@ -1,0 +1,24 @@
+[package]
+name = "prism-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "PRISM_Runtime"
+path = "src/main.rs"
+
+[dependencies]
+prism-audio.workspace = true
+prism-automation.workspace = true
+prism-config.workspace = true
+prism-core.workspace = true
+prism-flyouts.workspace = true
+prism-ipc.workspace = true
+prism-media.workspace = true
+prism-monitor.workspace = true
+prism-renderer.workspace = true
+prism-system.workspace = true
+prism-wallpaper.workspace = true
+prism-widgets.workspace = true
+windows.workspace = true

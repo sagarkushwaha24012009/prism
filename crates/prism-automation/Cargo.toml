@@ -1,0 +1,11 @@
+[package]
+name = "prism-automation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+prism-audio.workspace = true
+prism-core.workspace = true
+prism-system.workspace = true
+windows.workspace = true

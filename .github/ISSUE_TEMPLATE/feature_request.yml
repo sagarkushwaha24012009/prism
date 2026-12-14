@@ -1,0 +1,31 @@
+name: Feature Request
+description: Suggest an improvement, new wallpaper/flyout capability, or widget idea.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What desktop workflow or limitation does this feature solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how the feature should work from a user's perspective.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Performance & Native API Considerations
+      description: Any thoughts on keeping CPU/GPU usage minimal on integrated graphics and avoiding Chromium/Electron?
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-submission Checks
+      options:
+        - label: I checked ROADMAP.md and existing issues to avoid duplicates.
+          required: true

@@ -1,0 +1,97 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/prism-core",
+    "crates/prism-config",
+    "crates/prism-ipc",
+    "crates/prism-system",
+    "crates/prism-monitor",
+    "crates/prism-renderer",
+    "crates/prism-media",
+    "crates/prism-audio",
+    "crates/prism-wallpaper",
+    "crates/prism-flyouts",
+    "crates/prism-widgets",
+    "crates/prism-automation",
+    "apps/prism-ui",
+    "apps/prism-runtime",
+    "apps/prism-media-worker",
+    "apps/prism-setup",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+prism-core = { path = "crates/prism-core" }
+prism-config = { path = "crates/prism-config" }
+prism-ipc = { path = "crates/prism-ipc" }
+prism-system = { path = "crates/prism-system" }
+prism-monitor = { path = "crates/prism-monitor" }
+prism-renderer = { path = "crates/prism-renderer" }
+prism-media = { path = "crates/prism-media" }
+prism-audio = { path = "crates/prism-audio" }
+prism-wallpaper = { path = "crates/prism-wallpaper" }
+prism-flyouts = { path = "crates/prism-flyouts" }
+prism-widgets = { path = "crates/prism-widgets" }
+prism-automation = { path = "crates/prism-automation" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+windows = { version = "0.58", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Foundation_Numerics",
+    "Media",
+    "Media_Control",
+    "Storage",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Imaging",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_Media_MediaFoundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_DataExchange",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Performance",
+    "Win32_System_Pipes",
+    "Win32_System_Power",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_System_WinRT",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

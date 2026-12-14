@@ -1,0 +1,10 @@
+[package]
+name = "prism-media"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+prism-core.workspace = true
+prism-renderer.workspace = true
+windows.workspace = true

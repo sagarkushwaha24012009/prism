@@ -1,0 +1,12 @@
+[package]
+name = "prism-widgets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+prism-core.workspace = true
+prism-monitor.workspace = true
+prism-renderer.workspace = true
+prism-system.workspace = true
+windows.workspace = true

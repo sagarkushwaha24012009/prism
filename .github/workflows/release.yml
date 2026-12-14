@@ -1,0 +1,81 @@
+name: Release Windows x64
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build, Verify & Draft GitHub Release
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate release tag format
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          if ($tag -notmatch '^v\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
+            throw "Invalid Semantic Versioning tag: $tag"
+          }
+          "RELEASE_TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@v1
+
+      - name: Restore Cargo cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run full workspace test suite
+        shell: pwsh
+        run: cargo test --workspace --locked
+
+      - name: Build release binaries
+        shell: pwsh
+        run: |
+          cargo build --release --locked --workspace --exclude prism-setup
+          cargo build --release --locked -p prism-setup
+
+      - name: Package release assets and SHA-256 checksums
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\package-release.ps1
+
+      - name: Verify generated SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          Get-Content .\dist\SHA256SUMS.txt
+          foreach ($line in Get-Content .\dist\SHA256SUMS.txt) {
+            if ($line -match '^([a-f0-9]{64})\s+(.+)$') {
+              $expected = $Matches[1]
+              $file = Join-Path ".\dist" $Matches[2]
+              $actual = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
+              if ($expected -ne $actual) { throw "Checksum mismatch for $($Matches[2])" }
+            }
+          }
+
+      - name: Create Draft GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: "PRISM Crystal Glass Desktop ${{ env.RELEASE_TAG }}"
+          draft: true
+          prerelease: ${{ contains(env.RELEASE_TAG, '-') }}
+          body_path: docs/RELEASE_NOTES_v1.0.0.md
+          files: |
+            dist/PRISM-1.0.0-Setup.exe
+            dist/PRISM-1.0.0-windows-x64-portable.zip
+            dist/PRISM-1.0.0-windows-x64-installer.zip
+            dist/PRISM.exe
+            dist/SHA256SUMS.txt

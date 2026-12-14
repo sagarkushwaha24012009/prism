@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "fullscreen_pause": true,
+  "pause_on_battery_saver": true,
+  "pause_on_battery": false,
+  "theme_sync_enabled": true,
+  "scheduled_wallpaper_enabled": false,
+  "schedules": [],
+  "app_rules": [
+    {
+      "id": "rule-fullscreen-games",
+      "name": "Pause for Common Games",
+      "process_names": ["cs2.exe", "valorant.exe", "eldenring.exe", "cyberpunk2077.exe"],
+      "enabled": true,
+      "priority": 10,
+      "action": "pause_wallpaper",
+      "mute_audio": true
+    }
+  ]
+}
