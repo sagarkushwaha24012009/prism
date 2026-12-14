@@ -39,6 +39,12 @@ jobs:
         shell: pwsh
         run: cargo fmt --all -- --check
 
+      - name: Build release binaries
+        shell: pwsh
+        run: |
+          cargo build --release --locked --workspace --exclude prism-setup
+          cargo build --release --locked -p prism-setup
+
       - name: Run Clippy checks
         shell: pwsh
         run: cargo clippy --workspace --all-targets
@@ -46,12 +52,6 @@ jobs:
       - name: Run workspace unit & integration tests
         shell: pwsh
         run: cargo test --workspace --locked
-
-      - name: Build release binaries
-        shell: pwsh
-        run: |
-          cargo build --release --locked --workspace --exclude prism-setup
-          cargo build --release --locked -p prism-setup
 
       - name: Package portable & installer artifacts
         shell: pwsh
