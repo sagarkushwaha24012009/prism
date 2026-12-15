@@ -13,6 +13,7 @@
 *.corrupt.*.json
 
 # Generated sample or local scratch outputs
+/videos/
 *.user
 *.suo
 .DS_Store
